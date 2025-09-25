@@ -33,6 +33,23 @@ public class EmployeeController {
 
     @PostMapping
     public Employee createEmployee(@RequestBody CreateEmployeeRequest request) {
+        // last name is not required for example purposes
+        if (request.getFirst_name() == null || request.getFirst_name().trim().isEmpty()) {
+            throw new IllegalArgumentException("First name is required");
+        }
+        if (request.getSalary() == null) {
+            throw new IllegalArgumentException("Salary is required");
+        }
+        if (request.getAge() == null) {
+            throw new IllegalArgumentException("Age is required");
+        }
+        if (request.getJob_title() == null || request.getJob_title().trim().isEmpty()) {
+            throw new IllegalArgumentException("Job title is required");
+        }
+        if (request.getEmail() == null || request.getEmail().trim().isEmpty()) {
+            throw new IllegalArgumentException("Email is required");
+        }
+        
         EmployeeImpl new_employee = new EmployeeImpl(
                 request.getFirst_name(),
                 request.getLast_name(),
